@@ -1,0 +1,7 @@
+/** @typedef {import('typed.js')} */
+
+{
+  "typeAcquisition": {
+    "include": ["jquery"]
+  }
+}
