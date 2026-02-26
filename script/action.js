@@ -7,9 +7,8 @@ $.easing.easeout = function (x) {
 export function sec1_action($target, t, flag) {
 
     let radius = 20 + 5 * t;
-
-    $("#menu0").css({
-        transform: `translate(0,${30 * t}vh) scale(${3 * t ** 2})`,
+    $(".main-box").css( "translate", `0 ${30*t}%`)
+    $(".menu").css({transform:` scale(${3 * t ** 2})`,
     });
 
     $target.find(".others").each(function (i, el) {
@@ -46,15 +45,10 @@ export function sec1_action($target, t, flag) {
 //sec2 스크롤에 따라 crack 이 확대되고, 텍스트 추가 및 효과 추가.
 export function sec2_action($target, p, flag) {
     if (p == 1) {
-        $("#cracked").css("opacity", "0");
-        $("#mask").addClass("first");
-        
-        $("#bg-mask").css("opacity", "1");
-        $("#solid-mask")
-            .css({ height: "100vh", opacity: 1 })
-            .one("transitionend", function () {
-                $(this).css({transition: "background-color 1s ease-in"  ,"background-color":"#491919"},100)
-            });
+        $("#menu0").addClass("fadeout").css({"clip-path":"circle(0% at 50% 50%)","filter": "blur(1px)"})
+        $("#cracked").css("scale", "2");
+        $(".content-layer").css({"filter": "blur(0.1px)","background-color":"#000000" })
+   
     }
 
     let i = Math.floor(p * 3);
@@ -64,7 +58,10 @@ export function sec2_action($target, p, flag) {
     }
 }
 //섹션3 배경색상변경 + 다른 메뉴 모음 + 비디오 삽입
-export function sec3_action($target, p, flag) {}
+export function sec3_action($target, p, flag) {
+    let i = Math.floor(p * 3);
+
+}
 
 /* #region 노트
     //진행이 0일때는 초기 값 v0, 진행함에 따라 인덱스에 따른 마지막 값v1 으로 보간함.t는 현재 진행율,즉 t=목표지점까지의 스크롤 진행률 보간식 v0*(1-t)+v1*t 출력 P(t)

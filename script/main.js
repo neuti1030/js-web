@@ -10,8 +10,8 @@ const Flag = {
 $(function () {
     const sec_1 = new Section($(".sec-1"), sec1_action, Flag);
     const sec_2 = new Section($(".sec-2"), sec2_action, Flag);
-    // const sec_3 = new Section($(".sec-3"), sec3_action, Flag);
-    const sections = [sec_1, sec_2];
+    const sec_3 = new Section($(".sec-3"), sec3_action, Flag);
+    const sections = [sec_1, sec_2, sec_3];
     const scroll = scrollHandler()
     Flag.scroll = scroll
     console.log(Flag.scroll)
